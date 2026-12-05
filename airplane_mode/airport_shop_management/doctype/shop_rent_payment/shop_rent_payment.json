@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "RENT-.YYYY.-.#####",
  "creation": "2026-11-22 13:09:20.874310",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -23,46 +24,46 @@
   {
    "fieldname": "shop",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Shop",
    "options": "Airport Shop",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "reqd": 1
   },
   {
+   "fetch_from": "shop.shop_name",
    "fieldname": "shop_name",
    "fieldtype": "Data",
    "label": "Shop Name",
-   "fetch_from": "shop.shop_name",
    "read_only": 1
   },
   {
+   "fetch_from": "shop.airport",
    "fieldname": "airport",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Airport",
    "options": "Airport",
-   "fetch_from": "shop.airport",
-   "read_only": 1,
-   "in_standard_filter": 1
+   "read_only": 1
   },
   {
    "fieldname": "column_break_tenant",
    "fieldtype": "Column Break"
   },
   {
+   "fetch_from": "shop.tenant_name",
    "fieldname": "tenant_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Tenant Name",
-   "fetch_from": "shop.tenant_name",
-   "read_only": 1,
-   "in_list_view": 1
+   "read_only": 1
   },
   {
+   "fetch_from": "shop.tenant_email",
    "fieldname": "tenant_email",
    "fieldtype": "Data",
    "label": "Tenant Email",
    "options": "Email",
-   "fetch_from": "shop.tenant_email",
    "read_only": 1
   },
   {
@@ -71,58 +72,61 @@
    "label": "Payment"
   },
   {
+   "description": "Any date in the month being paid for",
    "fieldname": "rent_month",
    "fieldtype": "Date",
-   "label": "Rent For Month",
-   "reqd": 1,
    "in_list_view": 1,
-   "description": "Any date in the month being paid for"
+   "label": "Rent For Month",
+   "reqd": 1
   },
   {
+   "fetch_from": "shop.rent_amount",
+   "fetch_if_empty": 1,
    "fieldname": "amount",
    "fieldtype": "Currency",
-   "label": "Amount",
-   "reqd": 1,
-   "non_negative": 1,
    "in_list_view": 1,
-   "fetch_from": "shop.rent_amount",
-   "fetch_if_empty": 1
+   "label": "Amount",
+   "non_negative": 1,
+   "reqd": 1
   },
   {
    "fieldname": "column_break_payment",
    "fieldtype": "Column Break"
   },
   {
+   "default": "Today",
    "fieldname": "payment_date",
    "fieldtype": "Date",
    "label": "Payment Date",
-   "reqd": 1,
-   "default": "Today"
+   "reqd": 1
   },
   {
+   "default": "Cash",
    "fieldname": "mode_of_payment",
    "fieldtype": "Select",
    "label": "Mode of Payment",
-   "options": "Cash\nBank Transfer\nCard\nCheque",
-   "default": "Cash"
+   "options": "Cash\nBank Transfer\nCard\nCheque"
   },
   {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
-   "options": "Shop Rent Payment",
    "no_copy": 1,
+   "options": "Shop Rent Payment",
    "print_hide": 1,
    "read_only": 1,
    "search_index": 1
   }
  ],
  "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-22 13:12:31.783149",
+ "modified": "2026-12-05 19:27:52.137080",
  "modified_by": "Administrator",
  "module": "Airport Shop Management",
  "name": "Shop Rent Payment",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -133,9 +137,9 @@
    "print": 1,
    "read": 1,
    "report": 1,
+   "role": "System Manager",
    "share": 1,
-   "write": 1,
-   "role": "System Manager"
+   "write": 1
   },
   {
    "create": 1,
@@ -145,18 +149,14 @@
    "print": 1,
    "read": 1,
    "report": 1,
+   "role": "Airport Authority Personnel",
    "share": 1,
-   "write": 1,
-   "role": "Airport Authority Personnel"
+   "write": 1
   }
  ],
  "row_format": "Dynamic",
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "is_submittable": 1,
- "autoname": "RENT-.YYYY.-.#####",
- "naming_rule": "Expression (old style)",
- "title_field": "shop_name",
- "default_print_format": "Rent Receipt"
+ "title_field": "shop_name"
 }

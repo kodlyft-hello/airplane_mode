@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "LEAD-.#####",
  "creation": "2026-11-22 13:18:10.377305",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -18,17 +19,17 @@
   {
    "fieldname": "full_name",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Full Name",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "email",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Email",
    "options": "Email",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "phone",
@@ -43,18 +44,18 @@
   {
    "fieldname": "shop",
    "fieldtype": "Link",
-   "label": "Interested In Shop",
-   "options": "Airport Shop",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Interested In Shop",
+   "options": "Airport Shop"
   },
   {
+   "default": "Open",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_standard_filter": 1,
    "label": "Status",
-   "options": "Open\nContacted\nConverted\nLost",
-   "default": "Open",
-   "in_standard_filter": 1
+   "options": "Open\nContacted\nConverted\nLost"
   },
   {
    "fieldname": "message_section",
@@ -67,11 +68,13 @@
   }
  ],
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-22 13:22:17.676044",
+ "modified": "2026-12-05 19:26:42.563006",
  "modified_by": "Administrator",
  "module": "Airport Shop Management",
  "name": "Shop Lead",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -82,9 +85,9 @@
    "print": 1,
    "read": 1,
    "report": 1,
+   "role": "System Manager",
    "share": 1,
-   "write": 1,
-   "role": "System Manager"
+   "write": 1
   },
   {
    "create": 1,
@@ -94,16 +97,14 @@
    "print": 1,
    "read": 1,
    "report": 1,
+   "role": "Airport Authority Personnel",
    "share": 1,
-   "write": 1,
-   "role": "Airport Authority Personnel"
+   "write": 1
   }
  ],
  "row_format": "Dynamic",
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "autoname": "LEAD-.#####",
- "naming_rule": "Expression (old style)",
  "title_field": "full_name"
 }

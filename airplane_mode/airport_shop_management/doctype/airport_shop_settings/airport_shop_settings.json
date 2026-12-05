@@ -1,6 +1,5 @@
 {
  "actions": [],
- "allow_rename": 1,
  "creation": "2026-11-22 12:46:08.738289",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -16,16 +15,18 @@
    "non_negative": 1
   },
   {
+   "default": "1",
+   "description": "Email every occupied shop's tenant a rent-due reminder at the start of each month",
    "fieldname": "enable_rent_reminders",
    "fieldtype": "Check",
-   "label": "Enable Rent Reminders",
-   "default": "1",
-   "description": "Email every occupied shop's tenant a rent-due reminder at the start of each month"
+   "label": "Enable Rent Reminders"
   }
  ],
  "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-22 12:50:51.176024",
+ "modified": "2026-12-05 19:28:35.413860",
  "modified_by": "Administrator",
  "module": "Airport Shop Management",
  "name": "Airport Shop Settings",
@@ -54,6 +55,5 @@
  "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": [],
- "issingle": 1
+ "states": []
 }

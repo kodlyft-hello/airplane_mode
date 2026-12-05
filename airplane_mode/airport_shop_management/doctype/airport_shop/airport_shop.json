@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "format:{airport}-{shop_number}",
  "creation": "2026-11-22 12:57:02.545939",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -33,24 +34,24 @@
   {
    "fieldname": "shop_number",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Shop Number",
-   "reqd": 1,
-   "in_list_view": 1
+   "reqd": 1
   },
   {
    "fieldname": "shop_name",
    "fieldtype": "Data",
-   "label": "Shop Name",
-   "reqd": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "label": "Shop Name",
+   "reqd": 1
   },
   {
    "fieldname": "shop_type",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Shop Type",
-   "options": "Shop Type",
-   "in_standard_filter": 1
+   "options": "Shop Type"
   },
   {
    "fieldname": "column_break_shop",
@@ -59,21 +60,21 @@
   {
    "fieldname": "airport",
    "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Airport",
    "options": "Airport",
-   "reqd": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "reqd": 1
   },
   {
+   "default": "Available",
    "fieldname": "status",
    "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Status",
    "options": "Available\nOccupied",
-   "default": "Available",
-   "read_only": 1,
-   "in_list_view": 1,
-   "in_standard_filter": 1
+   "read_only": 1
   },
   {
    "fieldname": "area",
@@ -134,11 +135,13 @@
   }
  ],
  "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-22 13:01:55.905546",
+ "modified": "2026-12-05 19:28:21.579828",
  "modified_by": "Administrator",
  "module": "Airport Shop Management",
  "name": "Airport Shop",
+ "naming_rule": "Expression (old style)",
  "owner": "Administrator",
  "permissions": [
   {
@@ -149,9 +152,9 @@
    "print": 1,
    "read": 1,
    "report": 1,
+   "role": "System Manager",
    "share": 1,
-   "write": 1,
-   "role": "System Manager"
+   "write": 1
   },
   {
    "create": 1,
@@ -161,18 +164,16 @@
    "print": 1,
    "read": 1,
    "report": 1,
+   "role": "Airport Authority Personnel",
    "share": 1,
-   "write": 1,
-   "role": "Airport Authority Personnel"
+   "write": 1
   }
  ],
  "row_format": "Dynamic",
+ "search_fields": "shop_name,airport,status",
+ "show_title_field_in_link": 1,
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": [],
- "autoname": "format:{airport}-{shop_number}",
- "naming_rule": "Expression",
- "title_field": "shop_name",
- "show_title_field_in_link": 1,
- "search_fields": "shop_name,airport,status"
+ "title_field": "shop_name"
 }
