@@ -14,12 +14,15 @@ bench install-app airplane_mode
 
 ### Airport Shop Management
 
-- **Shops:** create an Airport Shop for each shop at an airport. Entering a tenant marks the shop Occupied, and clearing the tenant makes it Available again. Each Airport shows its total, available and occupied shop counts.
-- **Settings:** in Airport Shop Settings, set the default monthly rent for new shops and turn the monthly rent reminder emails on or off. Reminders need an outgoing Email Account.
-- **Rent:** open an occupied shop and click Collect Rent to record one Shop Rent Payment per month. Print it with the Rent Receipt format.
+- **Shops:** create an Airport Shop for each shop at an airport (number, name, type, area). Tick Published to show it on the website. Each Airport shows its total, available and occupied shop counts.
+- **Tenants:** create a Tenant with the name, email and phone of each business that leases a shop.
+- **Contracts:** create a Shop Contract linking a shop to a tenant, with the monthly rent and the start and expiry dates, then submit it. While a submitted contract covers today the shop is Occupied; cancelling it, or the expiry date passing, makes the shop Available again (checked daily). A shop can't have two submitted contracts for overlapping dates.
+- **Settings:** in Airport Shop Settings, set the default monthly rent for new contracts and turn the monthly rent reminder emails on or off. Reminders go to the tenant of every active contract that hasn't paid for the month, and need an outgoing Email Account.
+- **Rent:** open a submitted contract and click Collect Rent to record one Shop Rent Payment per month. Print it with the Rent Receipt format.
+- **Report:** Shops Per Airport shows each airport's total, occupied and available shops.
 - **Shop Types:** Stall, Walk-through and Normal are installed with the app. Untick Enabled? on a type to hide it from the shop form.
 - **Flights:** add the crew under Crew Members. Changing a flight's Gate Number updates the gate on all its tickets in the background.
-- **Website:** `/shops` lists every shop, each shop has its own page, and `/shop-lead/new` collects enquiries from people interested in renting.
+- **Website:** `/shops` lists the published shops, each published shop has its own page, and `/shop-lead/new` collects enquiries from people interested in renting.
 
 #### REST API (Bruno)
 

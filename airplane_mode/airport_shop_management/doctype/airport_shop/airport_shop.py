@@ -3,6 +3,7 @@
 
 import frappe
 from frappe.model.document import Document
+from frappe.utils import today
 
 
 class AirportShop(Document):
@@ -16,30 +17,15 @@ class AirportShop(Document):
 
 		airport: DF.Link
 		area: DF.Float
-		contract_expiry_date: DF.Date | None
-		contract_start_date: DF.Date | None
-		rent_amount: DF.Currency
+		published: DF.Check
 		shop_name: DF.Data
 		shop_number: DF.Data
 		shop_type: DF.Link | None
 		status: DF.Literal["Available", "Occupied"]
-		tenant_email: DF.Data | None
-		tenant_name: DF.Data | None
-		tenant_phone: DF.Data | None
 	# end: auto-generated types
 
-	def before_validate(self):
-		if not self.rent_amount:
-			self.rent_amount = frappe.db.get_single_value("Airport Shop Settings", "default_rent_amount") or 0
-
 	def validate(self):
-		self.status = "Occupied" if self.tenant_name else "Available"
-		if (
-			self.contract_start_date
-			and self.contract_expiry_date
-			and self.contract_expiry_date < self.contract_start_date
-		):
-			frappe.throw("Contract Expiry Date cannot be before Contract Start Date.")
+		self.status = get_shop_status(self.name)
 
 	def on_update(self):
 		update_airport_shop_counts(self.airport)
@@ -49,6 +35,26 @@ class AirportShop(Document):
 
 	def after_delete(self):
 		update_airport_shop_counts(self.airport)
+
+
+def get_shop_status(shop):
+	active = frappe.db.exists(
+		"Shop Contract",
+		{"shop": shop, "docstatus": 1, "start_date": ["<=", today()], "end_date": [">=", today()]},
+	)
+	return "Occupied" if active else "Available"
+
+
+def update_shop_status(shop):
+	status = get_shop_status(shop)
+	if frappe.db.get_value("Airport Shop", shop, "status") != status:
+		frappe.db.set_value("Airport Shop", shop, "status", status)
+	update_airport_shop_counts(frappe.db.get_value("Airport Shop", shop, "airport"))
+
+
+def refresh_shop_statuses():
+	for shop in frappe.get_all("Airport Shop", pluck="name"):
+		update_shop_status(shop)
 
 
 def update_airport_shop_counts(airport):

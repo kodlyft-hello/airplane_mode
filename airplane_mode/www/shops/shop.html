@@ -28,10 +28,6 @@
 						<tr><th>Airport</th><td>{{ shop.airport }}{% if airport %} ({{ airport.code }}, {{ airport.city }}, {{ airport.country }}){% endif %}</td></tr>
 						<tr><th>Shop Type</th><td>{{ shop.shop_type or "" }}</td></tr>
 						<tr><th>Area</th><td>{{ frappe.format(shop.area, {"fieldtype": "Float"}) if shop.area else "" }} sq ft</td></tr>
-						<tr><th>Monthly Rent</th><td>{{ frappe.format(shop.rent_amount, {"fieldtype": "Currency"}) }}</td></tr>
-						{% if shop.status == "Occupied" and shop.contract_expiry_date %}
-						<tr><th>Leased Until</th><td>{{ frappe.format(shop.contract_expiry_date, {"fieldtype": "Date"}) }}</td></tr>
-						{% endif %}
 					</tbody>
 				</table>
 			</section>

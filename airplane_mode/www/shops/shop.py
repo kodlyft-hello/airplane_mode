@@ -5,7 +5,7 @@ no_cache = 1
 
 def get_context(context):
 	name = frappe.form_dict.get("shop")
-	if not name or not frappe.db.exists("Airport Shop", name):
+	if not name or not frappe.db.exists("Airport Shop", {"name": name, "published": 1}):
 		raise frappe.DoesNotExistError
 	context.shop = frappe.db.get_value(
 		"Airport Shop",
@@ -18,8 +18,6 @@ def get_context(context):
 			"airport",
 			"area",
 			"status",
-			"rent_amount",
-			"contract_expiry_date",
 		],
 		as_dict=True,
 	)

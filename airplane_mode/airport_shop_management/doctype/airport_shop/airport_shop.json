@@ -14,16 +14,7 @@
   "airport",
   "status",
   "area",
-  "tenant_section",
-  "tenant_name",
-  "tenant_email",
-  "column_break_tenant",
-  "tenant_phone",
-  "contract_section",
-  "rent_amount",
-  "column_break_contract",
-  "contract_start_date",
-  "contract_expiry_date"
+  "published"
  ],
  "fields": [
   {
@@ -83,61 +74,35 @@
    "non_negative": 1
   },
   {
-   "fieldname": "tenant_section",
-   "fieldtype": "Section Break",
-   "label": "Tenant"
-  },
-  {
-   "fieldname": "tenant_name",
-   "fieldtype": "Data",
-   "label": "Tenant Name"
-  },
-  {
-   "fieldname": "tenant_email",
-   "fieldtype": "Data",
-   "label": "Tenant Email",
-   "options": "Email"
-  },
-  {
-   "fieldname": "column_break_tenant",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "tenant_phone",
-   "fieldtype": "Data",
-   "label": "Tenant Phone",
-   "options": "Phone"
-  },
-  {
-   "fieldname": "contract_section",
-   "fieldtype": "Section Break",
-   "label": "Contract"
-  },
-  {
-   "fieldname": "rent_amount",
-   "fieldtype": "Currency",
-   "label": "Rent Amount (Monthly)",
-   "non_negative": 1
-  },
-  {
-   "fieldname": "column_break_contract",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "contract_start_date",
-   "fieldtype": "Date",
-   "label": "Contract Start Date"
-  },
-  {
-   "fieldname": "contract_expiry_date",
-   "fieldtype": "Date",
-   "label": "Contract Expiry Date"
+   "default": "0",
+   "description": "Show this shop on the /shops website",
+   "fieldname": "published",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Published"
   }
  ],
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
- "links": [],
- "modified": "2026-12-05 19:28:21.579828",
+ "links": [
+  {
+   "group": "Leasing",
+   "link_doctype": "Shop Contract",
+   "link_fieldname": "shop"
+  },
+  {
+   "group": "Leasing",
+   "link_doctype": "Shop Rent Payment",
+   "link_fieldname": "shop"
+  },
+  {
+   "group": "Enquiries",
+   "link_doctype": "Shop Lead",
+   "link_fieldname": "shop"
+  }
+ ],
+ "modified": "2026-12-16 15:19:14.868505",
  "modified_by": "Administrator",
  "module": "Airport Shop Management",
  "name": "Airport Shop",

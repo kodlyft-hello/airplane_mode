@@ -286,6 +286,9 @@ website_route_rules = [
 ]
 
 scheduler_events = {
+	"daily": [
+		"airplane_mode.airport_shop_management.doctype.airport_shop.airport_shop.refresh_shop_statuses"
+	],
 	"monthly": ["airplane_mode.airport_shop_management.tasks.send_rent_reminders"],
 }
 

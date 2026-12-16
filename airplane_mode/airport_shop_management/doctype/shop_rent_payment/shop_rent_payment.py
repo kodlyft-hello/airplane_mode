@@ -3,7 +3,7 @@
 
 import frappe
 from frappe.model.document import Document
-from frappe.utils import formatdate, get_first_day
+from frappe.utils import formatdate, get_first_day, get_last_day, getdate
 
 
 class ShopRentPayment(Document):
@@ -15,25 +15,37 @@ class ShopRentPayment(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
-		airport: DF.Link | None
 		amended_from: DF.Link | None
 		amount: DF.Currency
+		contract: DF.Link
 		mode_of_payment: DF.Literal["Cash", "Bank Transfer", "Card", "Cheque"]
 		payment_date: DF.Date
 		rent_month: DF.Date
-		shop: DF.Link
-		shop_name: DF.Data | None
-		tenant_email: DF.Data | None
-		tenant_name: DF.Data | None
+		shop: DF.Link | None
+		tenant: DF.Link | None
 	# end: auto-generated types
 
 	def validate(self):
 		self.rent_month = get_first_day(self.rent_month)
-		if frappe.db.get_value("Airport Shop", self.shop, "status") != "Occupied":
-			frappe.throw(f"Shop {self.shop} has no tenant, so there is no rent to collect.")
+		contract = frappe.db.get_value(
+			"Shop Contract", self.contract, ["docstatus", "start_date", "end_date"], as_dict=True
+		)
+		if contract.docstatus != 1:
+			frappe.throw(f"Contract {self.contract} must be submitted before collecting rent.")
+		if not (
+			get_first_day(contract.start_date) <= getdate(self.rent_month) <= get_last_day(contract.end_date)
+		):
+			frappe.throw(
+				f"{formatdate(self.rent_month, 'MMMM yyyy')} is outside contract {self.contract}'s period."
+			)
 		duplicate = frappe.db.exists(
 			"Shop Rent Payment",
-			{"shop": self.shop, "rent_month": self.rent_month, "docstatus": 1, "name": ["!=", self.name]},
+			{
+				"contract": self.contract,
+				"rent_month": self.rent_month,
+				"docstatus": 1,
+				"name": ["!=", self.name],
+			},
 		)
 		if duplicate:
 			frappe.throw(

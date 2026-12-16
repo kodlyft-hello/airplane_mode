@@ -20,7 +20,7 @@ tests {
     expect(res.getStatus()).to.equal(200);
     const shops = res.getBody().data;
     expect(shops.length).to.be.greaterThan(0);
-    expect(shops[0]).to.have.property("tenant_name");
-    expect(shops[0]).to.have.property("rent_amount");
+    expect(shops[0]).to.have.property("status");
+    expect(shops[0]).to.have.property("published");
   });
 }
